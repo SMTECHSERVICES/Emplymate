@@ -1,0 +1,392 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "App user roles like Recruiter or Admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["Super Admin", "Recruiter", "Client", "Vendor", "HR Intern"] },
+        "status": { "type": "string" },
+        "createdAt": { "type": "object" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Candidate": {
+      "title": "Candidate",
+      "description": "Candidate record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "primarySkill": { "type": "string" },
+        "experience": { "type": "string" },
+        "currentCompany": { "type": "string" },
+        "expectedCtc": { "type": "string" },
+        "noticePeriod": { "type": "string" },
+        "status": { "type": "string", "enum": ["New", "Sourced", "Interviewing", "Offered", "Joined", "Rejected"] },
+        "resumeUrl": { "type": "string" },
+        "resumeName": { "type": "string" },
+        "createdAt": { "type": "object" },
+        "updatedAt": { "type": "object" }
+      },
+      "required": ["name", "email", "primarySkill", "status"]
+    },
+    "Job": {
+      "title": "Job",
+      "description": "Job posting record.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "client": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["title", "client", "status"]
+    },
+    "Employer": {
+      "title": "Employer",
+      "description": "Employer account record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "industry": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "Vendor": {
+      "title": "Vendor",
+      "description": "Vendor record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Application record.",
+      "type": "object",
+      "properties": {
+        "jobId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "coverLetter": { "type": "string" },
+        "resumeUrl": { "type": "string" },
+        "createdAt": { "type": "object" }
+      },
+      "required": ["jobId", "name", "email", "resumeUrl"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Contact form message record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "message": { "type": "string" }
+      },
+      "required": ["name", "email", "message"]
+    },
+    "EmployerLead": {
+      "title": "EmployerLead",
+      "description": "Employer lead record.",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "workEmail": { "type": "string" },
+        "companyName": { "type": "string" },
+        "companySize": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "object" }
+      },
+      "required": ["firstName", "lastName", "workEmail", "companyName"]
+    },
+    "VendorRegistration": {
+      "title": "VendorRegistration",
+      "description": "Vendor registration record.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string" },
+        "contactName": { "type": "string" },
+        "email": { "type": "string" },
+        "services": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "object" }
+      },
+      "required": ["companyName", "contactName", "email"]
+    },
+    "SeoPage": {
+      "title": "SeoPage",
+      "description": "SEO page configuration.",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "slug": { "type": "string" },
+        "ogTitle": { "type": "string" },
+        "ogDesc": { "type": "string" },
+        "twitterTitle": { "type": "string" },
+        "twitterDesc": { "type": "string" },
+        "twitterCard": { "type": "string" }
+      }
+    },
+    "SeoKeyword": {
+      "title": "SeoKeyword",
+      "description": "Keyword tracking record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "position": { "type": "integer" },
+        "volume": { "type": "integer" },
+        "createdAt": { "type": "object" }
+      },
+      "required": ["name", "position", "volume"]
+    },
+    "SeoReport": {
+      "title": "SeoReport",
+      "description": "Stored SEO performance report.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "data": { "type": "object" },
+        "createdAt": { "type": "object" }
+      },
+      "required": ["name", "type"]
+    },
+    "SeoAnalytics": {
+      "title": "SeoAnalytics",
+      "description": "Aggregated SEO analytics data.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string" },
+        "clicks": { "type": "integer" },
+        "impressions": { "type": "integer" },
+        "ctr": { "type": "number" },
+        "avgPosition": { "type": "number" }
+      }
+    },
+    "SeoSchema": {
+      "title": "SeoSchema",
+      "description": "JSON-LD schema markup configuration.",
+      "type": "object",
+      "properties": {
+        "pageId": { "type": "string" },
+        "type": { "type": "string" },
+        "jsonLd": { "type": "string" },
+        "createdAt": { "type": "object" }
+      }
+    },
+    "SeoAudit": {
+      "title": "SeoAudit",
+      "description": "Results of an SEO audit.",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "score": { "type": "integer" },
+        "results": { "type": "array" },
+        "createdAt": { "type": "object" }
+      }
+    },
+    "SeoSettings": {
+      "title": "SeoSettings",
+      "description": "Global SEO settings like robots.txt.",
+      "type": "object",
+      "properties": {
+        "robotsTxt": { "type": "string" },
+        "gaPropertyId": { "type": "string" },
+        "searchConsoleSite": { "type": "string" }
+      }
+    },
+    "Selection": {
+      "title": "Selection",
+      "description": "Selected candidate record for gallery.",
+      "type": "object",
+      "properties": {
+        "candidateName": { "type": "string" },
+        "candidateImage": { "type": "string" },
+        "companyName": { "type": "string" },
+        "companyLogo": { "type": "string" },
+        "role": { "type": "string" },
+        "package": { "type": "string" },
+        "location": { "type": "string" },
+        "joiningDate": { "type": "string" },
+        "recruiterName": { "type": "string" },
+        "testimonial": { "type": "string" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "object" }
+      }
+    },
+    "SuccessStory": {
+      "title": "SuccessStory",
+      "description": "Detailed success story.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "candidateName": { "type": "string" },
+        "companyName": { "type": "string" },
+        "story": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "object" }
+      }
+    },
+    "VideoTestimonial": {
+      "title": "VideoTestimonial",
+      "description": "Video testimonial record.",
+      "type": "object",
+      "properties": {
+        "candidateName": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "type": { "type": "string", "enum": ["Candidate", "Recruiter"] },
+        "createdAt": { "type": "object" }
+      }
+    },
+    "RecruiterAchievement": {
+      "title": "RecruiterAchievement",
+      "description": "Achievement for leaderboard.",
+      "type": "object",
+      "properties": {
+        "recruiterName": { "type": "string" },
+        "selections": { "type": "integer" },
+        "badge": { "type": "string" },
+        "createdAt": { "type": "object" }
+      }
+    },
+    "PlacementFeed": {
+      "title": "PlacementFeed",
+      "description": "Live feed entry.",
+      "type": "object",
+      "properties": {
+        "message": { "type": "string" },
+        "createdAt": { "type": "object" }
+      }
+    },
+    "CompanyPlacement": {
+      "title": "CompanyPlacement",
+      "description": "Company wise placement stats.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string" },
+        "logo": { "type": "string" },
+        "totalSelections": { "type": "integer" },
+        "recentJoins": { "type": "integer" }
+      }
+    },
+    "HiringEvent": {
+      "title": "HiringEvent",
+      "description": "Hiring event record.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "images": { "type": "array" },
+        "description": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Store user profiles."
+    },
+    "/candidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/Candidate" },
+      "description": "Store candidates."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/Job" },
+      "description": "Store jobs."
+    },
+    "/employers/{employerId}": {
+      "schema": { "$ref": "#/entities/Employer" },
+      "description": "Store employers."
+    },
+    "/vendors/{vendorId}": {
+      "schema": { "$ref": "#/entities/Vendor" },
+      "description": "Store vendors."
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/Application" },
+      "description": "Store applications."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Store contact messages."
+    },
+    "/employer_leads/{leadId}": {
+      "schema": { "$ref": "#/entities/EmployerLead" },
+      "description": "Store employer leads."
+    },
+    "/vendor_applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/VendorRegistration" },
+      "description": "Store vendor registrations."
+    },
+    "/seoPages/{pageId}": {
+      "schema": { "$ref": "#/entities/SeoPage" },
+      "description": "Store SEO page configs."
+    },
+    "/seoKeywords/{keywordId}": {
+      "schema": { "$ref": "#/entities/SeoKeyword" },
+      "description": "Store keyword tracking data."
+    },
+    "/seoReports/{reportId}": {
+      "schema": { "$ref": "#/entities/SeoReport" },
+      "description": "Store SEO reports."
+    },
+    "/seoAnalytics/{analyticsId}": {
+      "schema": { "$ref": "#/entities/SeoAnalytics" },
+      "description": "Store SEO analytics data."
+    },
+    "/seoSchemas/{schemaId}": {
+      "schema": { "$ref": "#/entities/SeoSchema" },
+      "description": "Store schema markup configs."
+    },
+    "/seoAudits/{auditId}": {
+      "schema": { "$ref": "#/entities/SeoAudit" },
+      "description": "Store SEO audit results."
+    },
+    "/seoSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SeoSettings" },
+      "description": "Store global SEO settings."
+    },
+    "/selectionGallery/{id}": {
+      "schema": { "$ref": "#/entities/Selection" },
+      "description": "Store selection gallery items."
+    },
+    "/successStories/{id}": {
+      "schema": { "$ref": "#/entities/SuccessStory" },
+      "description": "Store success stories."
+    },
+    "/videoTestimonials/{id}": {
+      "schema": { "$ref": "#/entities/VideoTestimonial" },
+      "description": "Store video testimonials."
+    },
+    "/recruiterAchievements/{id}": {
+      "schema": { "$ref": "#/entities/RecruiterAchievement" },
+      "description": "Store recruiter achievements."
+    },
+    "/placementFeed/{id}": {
+      "schema": { "$ref": "#/entities/PlacementFeed" },
+      "description": "Store placement feed."
+    },
+    "/companyPlacements/{id}": {
+      "schema": { "$ref": "#/entities/CompanyPlacement" },
+      "description": "Store company placements."
+    },
+    "/hiringEvents/{id}": {
+      "schema": { "$ref": "#/entities/HiringEvent" },
+      "description": "Store hiring events."
+    }
+  }
+}

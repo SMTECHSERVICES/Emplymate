@@ -1,0 +1,178 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // --- Helpers ---
+    function isSignedIn() { return request.auth != null; }
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    
+    // --- Validation Helpers ---
+    function isValidUser(data) {
+        return data.keys().hasAll(['uid', 'email', 'role']) && data.uid is string && data.email is string && data.role is string && (data.displayName is string || data.displayName == null);
+    }
+
+    function isValidSeoPage(data) {
+        return data.title is string && data.title.size() <= 200;
+    }
+
+    function isValidSeoKeyword(data) {
+        return data.name is string && data.name.size() <= 100 && data.position is int && data.volume is int;
+    }
+
+    function isValidSeoReport(data) {
+        return data.name is string && data.name.size() <= 200 && data.type is string;
+    }
+
+    function isValidSeoAnalytics(data) {
+        return data.date is string && data.clicks is int && data.impressions is int;
+    }
+
+    function isValidSeoSchema(data) {
+        return data.type is string && data.jsonLd is string;
+    }
+
+    function isValidSeoAudit(data) {
+        return data.url is string && data.score is int;
+    }
+
+    function isValidSeoSettings(data) {
+        return (data.robotsTxt is string || !data.keys().contains('robotsTxt')) && (data.gaPropertyId is string || !data.keys().contains('gaPropertyId'));
+    }
+
+    function isValidApplication(data) {
+        return data.jobId is string && data.name is string && data.email is string && data.resumeUrl is string;
+    }
+
+    function isValidContactMessage(data) {
+        return data.firstName is string && data.lastName is string && data.email is string && data.message is string;
+    }
+
+    function isValidVendorApplication(data) {
+        return data.agencyName is string && data.contactName is string && data.email is string;
+    }
+    
+    function isValidJob(data) {
+        return data.title is string && data.description is string && data.client is string && data.status in ['Open', 'Draft', 'Paused', 'Closed'];
+    }
+
+    function isValidSelection(data) {
+        return data.candidateName is string && data.companyName is string && data.role is string;
+    }
+
+    function isValidSuccessStory(data) {
+        return data.title is string && data.story is string;
+    }
+    
+    // --- Default Deny ---
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Collections ---
+    match /selectionGallery/{id} {
+      allow read: if true;
+      allow write: if isSignedIn() && isValidSelection(incoming());
+    }
+    match /successStories/{id} {
+      allow read: if true;
+      allow write: if isSignedIn() && isValidSuccessStory(incoming());
+    }
+    match /videoTestimonials/{id} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+    match /recruiterAchievements/{id} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+    match /placementFeed/{id} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+    match /companyPlacements/{id} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+    match /hiringEvents/{id} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && request.auth.uid == userId;
+      allow create: if isSignedIn() && request.auth.uid == userId && isValidUser(incoming());
+      allow update: if isSignedIn() && request.auth.uid == userId && isValidUser(incoming());
+    }
+    
+    match /candidates/{candidateId} {
+      allow list, get: if isSignedIn(); 
+      allow create, update: if isSignedIn() && incoming().name is string;
+    }
+
+    match /jobs/{jobId} {
+      allow read: if true;
+      allow create, update: if isSignedIn() && isValidJob(incoming());
+    }
+    match /employers/{employerId} {
+      allow read: if isSignedIn();
+    }
+    match /vendors/{vendorId} {
+      allow read: if isSignedIn();
+    }
+    match /applications/{applicationId} {
+      allow create: if isValidApplication(incoming());
+      allow read: if isSignedIn();
+    }
+    match /contact_messages/{messageId} {
+      allow create: if isValidContactMessage(incoming());
+      allow read: if isSignedIn();
+    }
+    match /employer_leads/{leadId} {
+      allow create: if incoming().firstName is string && incoming().workEmail is string;
+      allow read: if isSignedIn();
+    }
+    match /vendor_applications/{applicationId} {
+      allow create: if isValidVendorApplication(incoming());
+      allow read: if isSignedIn();
+    }
+
+    // --- SEO Collections ---
+    match /seoPages/{pageId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidId(pageId) && isValidSeoPage(incoming());
+    }
+
+    match /seoKeywords/{keywordId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidId(keywordId) && isValidSeoKeyword(incoming());
+    }
+
+    match /seoReports/{reportId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidId(reportId) && isValidSeoReport(incoming());
+    }
+
+    match /seoAnalytics/{analyticsId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidId(analyticsId) && isValidSeoAnalytics(incoming());
+    }
+
+    match /seoSchemas/{schemaId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidId(schemaId) && isValidSeoSchema(incoming());
+    }
+
+    match /seoAudits/{auditId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidId(auditId) && isValidSeoAudit(incoming());
+    }
+
+    match /seoSettings/{settingId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidId(settingId) && isValidSeoSettings(incoming());
+    }
+  }
+}
